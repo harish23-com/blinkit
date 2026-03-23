@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-3">
+  <div class="col-md-4">
+    <div class="card p-4">
+      <h4 class="fw-bold mb-1">🚀 Create Account</h4>
+      <p class="text-muted mb-4">Sign up and start shopping!</p>
+
+      <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Username</label>
+          <input type="text" name="username" class="form-control" placeholder="Choose a username" required>
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Password</label>
+          <input type="password" name="password" class="form-control" placeholder="Choose a password" required>
+        </div>
+        <button type="submit" class="btn btn-green w-100 py-2 fw-bold">Create Account</button>
+      </form>
+
+      <p class="text-center mt-3 text-muted">
+        Already have an account? <a href="/login/" class="fw-bold" style="color:#0C831F;">Login</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

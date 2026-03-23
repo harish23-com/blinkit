@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Your Cart{% endblock %}
+
+{% block content %}
+<h3 class="fw-bold mb-4">🛒 Your Cart</h3>
+
+{% if items %}
+
+  <!-- Cart Items -->
+  <div class="card p-3 mb-4">
+    {% for item in items %}
+    <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+      <div>
+        <span class="fw-semibold">{{ item.product.name }}</span>
+        <span class="text-muted ms-2">× {{ item.quantity }}</span>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <strong style="color:#0C831F;">₹{{ item.subtotal }}</strong>
+        <a href="/cart/remove/{{ item.product.id }}/"
+           class="btn btn-sm btn-outline-danger">✕</a>
+      </div>
+    </div>
+    {% endfor %}
+
+    <!-- Total -->
+    <div class="d-flex justify-content-between fw-bold fs-5 mt-3">
+      <span>Total</span>
+      <span style="color:#0C831F;">₹{{ total }}</span>
+    </div>
+  </div>
+
+  <!-- Place Order -->
+  {% if user.is_authenticated %}
+    <a href="/place-order/" class="btn btn-green px-5 py-2 fs-5">Place Order 🎉</a>
+  {% else %}
+    <a href="/login/" class="btn btn-blinkit px-5 py-2 fs-5">Login to Place Order</a>
+  {% endif %}
+
+{% else %}
+  <div class="text-center py-5 text-muted">
+    <div style="font-size:4rem;">🛒</div>
+    <h5>Your cart is empty!</h5>
+    <a href="/" class="btn btn-blinkit mt-3 px-4">Shop Now</a>
+  </div>
+{% endif %}
+
+{% endblock %}

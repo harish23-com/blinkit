@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Blinkit — Groceries in 10 mins{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<div class="rounded-4 p-4 mb-4 text-white d-flex align-items-center justify-content-between"
+     style="background: linear-gradient(120deg, #1c1c1c, #333);">
+  <div>
+    <h1 class="fw-bold">Delivery in <span style="color:#F8CB46">10 minutes</span> ⚡</h1>
+    <p class="text-muted mb-0">Fresh groceries at your doorstep</p>
+  </div>
+  <span style="font-size:5rem;">🛒</span>
+</div>
+
+<!-- PRODUCTS -->
+<h4 class="fw-bold mb-3">🛍️ Products</h4>
+
+{% if products %}
+<div class="row g-3">
+  {% for product in products %}
+  <div class="col-6 col-md-4 col-lg-3">
+    <div class="card p-3 text-center h-100">
+
+      <!-- Image -->
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}"
+             class="img-fluid mb-2" style="height:100px; object-fit:contain;">
+      {% else %}
+        <div style="font-size:3.5rem; margin-bottom:8px;">🛍️</div>
+      {% endif %}
+
+      <h6 class="fw-bold">{{ product.name }}</h6>
+      <p class="text-muted small mb-1">⚡ 10 mins</p>
+      <p class="fw-bold fs-5 mb-3" style="color:#0C831F;">₹{{ product.price }}</p>
+
+      <!-- Add to Cart -->
+      <a href="/cart/add/{{ product.id }}/" class="btn btn-blinkit w-100">+ Add</a>
+
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% else %}
+<div class="text-center py-5 text-muted">
+  <div style="font-size:4rem;">📦</div>
+  <p>No products yet. Add them from the <a href="/admin/">Admin Panel</a>.</p>
+</div>
+{% endif %}
+
+{% endblock %}
